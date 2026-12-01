@@ -32,5 +32,11 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const WORD = 'Nova';
 
+// The gate allows 1 to 20 characters and a single word with no spaces:
+// refuse to write anything that would fail it rather than emit it.
+if (WORD.length < 1 || WORD.length > 20 || /\s/.test(WORD)) {
+  throw new Error(`word ${JSON.stringify(WORD)} fails the 1-to-20-character, no-spaces gate`);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), WORD);
